@@ -7,7 +7,8 @@
     "build": "tsc && cp -r src/client dist/",
     "start": "npm run build && node dist/server.js",
     "dev": "tsc --watch",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test tests/*.test.js",
+    "test:watch": "node --test --watch tests/*.test.js"
   },
   "keywords": ["chat", "websocket", "real-time", "nodejs", "typescript"],
   "author": "",
