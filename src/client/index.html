@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Simple Chat</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>Super Simple Chat</h1>
+            <div id="status">Connecting...</div>
+        </header>
+        
+        <main>
+            <div id="chat-container">
+                <div id="messages"></div>
+            </div>
+            
+            <div id="join-form" class="form-container">
+                <input type="text" id="nickname-input" placeholder="Enter nickname" maxlength="20" autocomplete="off">
+                <button id="join-btn">Join Chat</button>
+            </div>
+            
+            <div id="message-form" class="form-container hidden">
+                <input type="text" id="message-input" placeholder="Type a message..." maxlength="500" autocomplete="off">
+                <button id="send-btn">Send</button>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/chat.js"></script>
+</body>
+</html>

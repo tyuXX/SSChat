@@ -1,0 +1,24 @@
+{
+  "name": "sschat",
+  "version": "1.0.0",
+  "description": "Literally just a simple ahh web based chat app with one chat room Uses WebSockets for communication with the server, runs on Node.js",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && cp -r src/client dist/",
+    "start": "npm run build && node dist/server.js",
+    "dev": "tsc --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["chat", "websocket", "real-time", "nodejs", "typescript"],
+  "author": "",
+  "homepage": "https://github.com/tyuXX/SSChat",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "ws": "^8.18.3",
+    "@types/ws": "^8.18.1"
+  }
+}
