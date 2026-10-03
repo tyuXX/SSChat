@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sschat-app
+    restart: unless-stopped
+    environment:
+      - PORT=3000
+    networks:
+      - sschat-network
+    # No ports exposed - only accessible via cloudflared
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: sschat-cloudflared
+    restart: unless-stopped
+    command: tunnel run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
+    networks:
+      - sschat-network
+    depends_on:
+      - app
+
+networks:
+  sschat-network:
+    driver: bridge
